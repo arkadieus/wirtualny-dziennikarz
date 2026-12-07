@@ -1,0 +1,13 @@
+# własne ustawienia i sekrety
+konfiguracja.json
+.env
+*.env
+
+# dane robocze
+dane/
+raport.txt
+
+# Python
+__pycache__/
+*.pyc
+*.bak

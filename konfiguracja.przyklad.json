@@ -1,0 +1,92 @@
+{
+ "_opis": "Skopiuj jako konfiguracja.json i ustaw pod swój region i portal. Pola z _ na początku to komentarze.",
+
+ "region": {
+  "miasto": "Przykładowo",
+  "okolica": "powiat przykładowski",
+  "strefa_czasowa_godzin": 1,
+  "_miejsca_na_zdjecia": "rozpoznawalne punkty miasta; kontrola pilnuje, żeby kolejne artykuły nie powtarzały kadru",
+  "miejsca_na_zdjecia": [
+   ["Rynek i ratusz", "\\bRynek\\b|ratusz|town hall"],
+   ["most nad rzeką", "most|bridge"],
+   ["dworzec", "dworzec|railway station|bus station"]
+  ]
+ },
+
+ "autor": {
+  "_opis": "opis stylu, którym pisze dziennikarz; może wskazywać plik z dłuższym przewodnikiem",
+  "imie_nazwisko": "Jan Kowalski",
+  "styl": "Krótkie zdania. Konkret zamiast ogólnika. Liczba, jeśli jest. Bez korporacyjnej waty.",
+  "przewodnik_stylu": ""
+ },
+
+ "portal": {
+  "nazwa": "Przykładowy Portal",
+  "adres": "https://example.pl",
+  "_wyszukiwarka": "adres wyszukiwarki portalu, {q} zostanie zastąpione hasłem; służy do sprawdzenia, czy temat już opisano",
+  "wyszukiwarka": "https://example.pl/szukaj?q={q}",
+  "wzor_linku_artykulu": "/news/[^\"#?]+"
+ },
+
+ "zwiad": {
+  "domyslne_okno_godzin": 48,
+  "_rejestr_bip": "opcjonalnie: tabela 'rejestr zmian' BIP-u (kolumny: ..., tytuł, data). Usuń sekcję, jeśli Twój BIP jej nie ma.",
+  "rejestr_bip": {
+   "nazwa": "BIP Przykładowo",
+   "pierwsza_strona": "https://bip.example.pl/rejestr_zmian.html",
+   "kolejne_strony": "https://bip.example.pl/rejestr_zmian/%d",
+   "kolumna_tytulu": 1,
+   "kolumna_daty": 2,
+   "format_daty": "%Y-%m-%d %H:%M",
+   "maks_stron": 40
+  },
+  "_rss": "typ wpływa na ocenę: bip, gmina, osiedle, kultura, parafia, media (media = sygnał, nie źródło)",
+  "rss": [
+   {"nazwa": "Gmina Przykładowa", "typ": "gmina", "rss": "https://example-gmina.pl/feed/"},
+   {"nazwa": "Lokalne media", "typ": "media", "rss": "https://example-media.pl/rss"}
+  ],
+  "_listy_html": "strony bez RSS: adres listy i wyrażenie regularne pasujące do linków wpisów",
+  "listy_html": [
+   {"nazwa": "Gmina bez RSS — aktualności", "typ": "gmina", "url": "https://example-gmina2.pl/aktualnosci", "wzor_linku": "/aktualnosci/\\d+"}
+  ],
+  "_szum": "tytuły, które prawie nigdy nie są tematem",
+  "szum": "dostaw[ay] żywno|pieczywo|środk[óo]w czysto|materiał[óo]w biurow|tonery|usług[ia] pocztow",
+  "_wagi": "[wzorzec, punkty, etykieta] — co podbija wagę wpisu",
+  "wagi": [
+   ["uchwał|projekt uchwały|sesj[ai] rady", 3, "rada"],
+   ["budżet|kredyt|obligacj|zmian[ay] w budżecie", 3, "pieniądze"],
+   ["konsultacj", 3, "konsultacje"],
+   ["kontrol|wystąpienie pokontrolne|NIK|RIO", 3, "kontrola"],
+   ["plan[u]? miejscow|studium|warunk[óo]w zabudowy", 3, "planowanie"],
+   ["podatk|opłat[ay]|stawk|podwyżk|ceny wody|śmieci|odpad", 3, "kieszeń mieszkańca"],
+   ["komunikat|ostrzeż|awari|utrudnieni|objazd", 3, "komunikat"],
+   ["remont|przebudow|inwestycj", 2, "inwestycje"],
+   ["dotacj|nabór wniosk|grant", 2, "dotacje"],
+   ["przetarg|zamówieni[ea] publiczn|zapytanie ofertowe", 1, "zamówienie"],
+   ["unieważnieni", 2, "przetarg unieważniony"],
+   ["kradzież|włamani|dewastac|pożar", 4, "zdarzenie"]
+  ]
+ },
+
+ "kontrola": {
+  "_wrazliwe": "tematy, których dziennikarz nie pisze bez zgody człowieka",
+  "wrazliwe": "dzieck|dzieci|nieletni|małoletni|zmarł|zgon|samobój|uzależni|narkot|przemoc|gwałt|molest|piecz[ay] zastępcz|dom dziecka",
+  "oskarzajace": "marnuj|zmarnował|ignoruj|kłamie|kłamstw|oszukuj|ukrywa|łamie prawo|przestęp|skandal|afera|korupc",
+  "_urzedowe": "domeny, które uznajemy za dokument urzędowy (artykuł musi mieć choć jeden)",
+  "urzedowe": "bip\\.|\\.gov\\.pl|eli\\.gov|isap\\.|sejm\\.gov|nik\\.gov|uzp\\.gov",
+  "numery_dozwolone": ["112", "997", "998", "999", "116123"],
+  "sekcje_stale": ["Pytania do urzędu", "Co możesz zrobić"]
+ },
+
+ "katalogi": {
+  "_opis": "ścieżki względne liczą się od katalogu z konfiguracja.json",
+  "zrodla": "dane/zrodla",
+  "artykuly": "dane/artykuly",
+  "robocze": "dane/robocze"
+ },
+
+ "telegram": {
+  "_opis": "raport idzie TYLKO do jednego czatu właściciela. Token i ID czatu podaj w zmiennych środowiskowych albo w pliku .env (nigdy tutaj).",
+  "plik_env": ".env"
+ }
+}
